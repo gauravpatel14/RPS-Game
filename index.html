@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROCK PAPER SCISSORS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ─── NAV ─── -->
+  <nav>
+    <div class="nav-logo">
+      <img src="logo.png" alt="Rock Paper Scissors Logo">
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('home')">Home</button>
+      <button class="nav-tab" onclick="switchTab('play')">Play</button>
+      <button class="nav-tab" onclick="switchTab('leaderboard')">Leaderboard</button>
+      <button class="nav-tab" onclick="switchTab('forum')">Forum</button>
+      <button class="nav-tab" onclick="switchTab('pricing')">Pricing</button>
+    </div>
+    <div class="nav-badge">LIVE</div>
+  </nav>
+
+  <!-- ─── HOME PAGE ─── -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="home-left">
+        <img src="logo.png" alt="Rock Paper Scissors" class="home-logo-img">
+        <p class="hero-sub">The Ultimate Digital Arena</p>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="home-wins">0</div>
+            <div class="hero-stat-label">Wins</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="home-streak">0</div>
+            <div class="hero-stat-label">Best Streak</div>
+          </div>
+          <div class="hero-stat">
+            <div class="hero-stat-num" id="home-matches">0</div>
+            <div class="hero-stat-label">Matches</div>
+          </div>
+        </div>
+        <button class="btn-play" onclick="switchTab('play')">ENTER ARENA</button>
+      </div>
+      <div class="home-right">
+        <img src="landingimg.png" alt="Squid Game Arena">
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PLAY PAGE ─── -->
+  <div class="page" id="page-play">
+    <div class="play-layout">
+      <div class="play-logo">
+        <img src="logo.png" alt="Rock Paper Scissors">
+      </div>
+
+      <div class="mode-bar">
+        <button class="mode-btn active" onclick="setMode('classic', this)">Classic</button>
+        <button class="mode-btn" onclick="setMode('bo5', this)">Best of 5</button>
+        <button class="mode-btn" onclick="setMode('bo10', this)">Best of 10</button>
+      </div>
+
+      <div class="score-bar">
+        <div class="score-card you">
+          <div class="score-label">You</div>
+          <div class="score-num" id="score-you">0</div>
+          <div class="score-streak" id="streak-you">🔥 Streak: 0</div>
+        </div>
+        <div class="vs-block">
+          <div class="vs-text">VS</div>
+          <div class="round-info" id="round-info">Round 1</div>
+        </div>
+        <div class="score-card cpu">
+          <div class="score-label">CPU</div>
+          <div class="score-num" id="score-cpu">0</div>
+          <div class="score-streak">&nbsp;</div>
+        </div>
+      </div>
+
+      <div class="tournament-bar" id="tournament-bar"></div>
+
+      <div class="arena">
+        <img src="landingimg.png" alt="" class="arena-bg-strip">
+        <div class="arena-displays">
+          <div class="player-display">
+            <div class="player-name">You</div>
+            <div class="choice-display">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="display-you" class="choice-svg">
+                <circle cx="50" cy="50" r="35" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+          <div class="arena-divider">|</div>
+          <div class="player-display">
+            <div class="player-name">CPU</div>
+            <div class="choice-display">
+              <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" id="display-cpu" class="choice-svg">
+                <circle cx="50" cy="50" r="35" stroke-dasharray="4 4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="result-badge" id="result-badge">CHOOSE YOUR WEAPON</div>
+      </div>
+
+      <div class="choices">
+        <button class="choice-btn" id="btn-rock" onclick="play('rock')">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="50" cy="50" r="30" fill="none" stroke-width="8"/>
+          </svg>
+          <span>Rock</span>
+        </button>
+        <button class="choice-btn" id="btn-paper" onclick="play('paper')">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="20" y="20" width="60" height="60" fill="none" stroke-width="8"/>
+          </svg>
+          <span>Paper</span>
+        </button>
+        <button class="choice-btn" id="btn-scissors" onclick="play('scissors')">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <line x1="25" y1="25" x2="75" y2="75" stroke-linecap="round" fill="none" stroke-width="8"/>
+            <line x1="75" y1="25" x2="25" y2="75" stroke-linecap="round" fill="none" stroke-width="8"/>
+          </svg>
+          <span>Scissors</span>
+        </button>
+      </div>
+
+      <div class="controls">
+        <button class="btn-ctrl btn-reset" onclick="resetGame()">↺ Reset</button>
+      </div>
+
+      <div class="history-section">
+        <div class="section-title">Round History</div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No rounds played yet</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── LEADERBOARD PAGE ─── -->
+  <div class="page" id="page-leaderboard">
+    <div class="leaderboard-layout">
+      <div class="lb-header">
+        <img src="landingimg.png" alt="" class="lb-header-img">
+        <div class="lb-header-overlay">
+          <div class="lb-title">LEADER<span>BOARD</span></div>
+          <div class="lb-sub">Global Rankings · Season 1</div>
+        </div>
+      </div>
+
+      <div class="lb-tabs">
+        <button class="lb-tab active" onclick="switchLbTab('alltime', this)">All Time</button>
+        <button class="lb-tab" onclick="switchLbTab('weekly', this)">Weekly</button>
+        <button class="lb-tab" onclick="switchLbTab('streak', this)">Streaks</button>
+      </div>
+
+      <div class="your-stats-banner">
+        <div class="your-stat">
+          <div class="your-stat-val t" id="lb-wins">0</div>
+          <div class="your-stat-label">Wins</div>
+        </div>
+        <div class="your-stat">
+          <div class="your-stat-val p" id="lb-losses">0</div>
+          <div class="your-stat-label">Losses</div>
+        </div>
+        <div class="your-stat">
+          <div class="your-stat-val g" id="lb-streak-best">0</div>
+          <div class="your-stat-label">Best Streak</div>
+        </div>
+        <div class="your-stat">
+          <div class="your-stat-val t" id="lb-wr">—</div>
+          <div class="your-stat-label">Win Rate</div>
+        </div>
+      </div>
+
+      <div class="lb-table" id="lb-table"></div>
+    </div>
+  </div>
+
+  <!-- ─── FORUM PAGE ─── -->
+  <div class="page" id="page-forum">
+    <div class="forum-layout">
+      <div class="forum-hero">
+        <img src="landingimg.png" alt="Forum Hero">
+        <div class="forum-hero-overlay">
+          <div class="forum-title">COMMUNITY <span>FORUM</span></div>
+          <button class="btn-new-post" onclick="document.getElementById('new-post-section').scrollIntoView({behavior:'smooth'})">+ New Post</button>
+        </div>
+      </div>
+
+      <div id="forum-posts"></div>
+
+      <div id="new-post-section" class="new-post-box">
+        <div class="section-title">Create a Post</div>
+        <input type="text" id="post-title-input" class="post-input" placeholder="Thread title...">
+        <textarea id="post-content-input" class="post-textarea" placeholder="Share your strategy, achievement or question..."></textarea>
+        <button class="btn-new-post" onclick="addNewPost()">Publish Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PRICING PAGE ─── -->
+  <div class="page" id="page-pricing">
+    <div class="pricing-layout">
+      <div class="pricing-header">
+        <div class="pricing-title">CHOOSE YOUR <span>PLAN</span></div>
+        <div class="pricing-sub">Upgrade to dominate the arena</div>
+      </div>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="plan-name">Free</div>
+          <div class="plan-price">$0<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✦ Classic match mode</li>
+            <li>✦ Basic leaderboard access</li>
+            <li>✦ Community forum</li>
+            <li class="dim">✗ Tournament mode</li>
+            <li class="dim">✗ Custom themes</li>
+            <li class="dim">✗ Achievement badges</li>
+          </ul>
+          <button class="btn-plan current">Current Plan</button>
+        </div>
+        <div class="pricing-card featured">
+          <div class="plan-badge">MOST POPULAR</div>
+          <div class="plan-name">Pro Player</div>
+          <div class="plan-price">$4.99<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✦ Everything in Free</li>
+            <li>✦ Tournament mode (BO5 / BO10)</li>
+            <li>✦ Premium themed UI packs</li>
+            <li>✦ Achievement badges</li>
+            <li>✦ Exclusive ranking tiers</li>
+            <li>✦ Priority matchmaking</li>
+          </ul>
+          <button class="btn-plan upgrade">Upgrade Now</button>
+        </div>
+        <div class="pricing-card">
+          <div class="plan-name">Elite</div>
+          <div class="plan-price">$9.99<span>/mo</span></div>
+          <ul class="plan-features">
+            <li>✦ Everything in Pro</li>
+            <li>✦ Private tournaments</li>
+            <li>✦ Stats deep-dive analytics</li>
+            <li>✦ Custom avatar frames</li>
+            <li>✦ Early access to new modes</li>
+            <li>✦ Discord VIP role</li>
+          </ul>
+          <button class="btn-plan upgrade-elite">Go Elite</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── TOAST ─── -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
